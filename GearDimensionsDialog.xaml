@@ -1,0 +1,167 @@
+<Window x:Class="InvoluteOfCircle.GearDimensionsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create Gear from Measured Dimensions" Height="653" Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Enter Measured Gear Dimensions" 
+                       FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Text="Input any measured dimensions from your existing gear" 
+                       FontSize="11" Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- Input Parameters -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Tip Diameter (dₐ) -->
+                <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="15" 
+                        Background="White" CornerRadius="5" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Tip Diameter (dₐ)" FontWeight="SemiBold"/>
+                            <TextBlock Text="Outer diameter" FontSize="10" Foreground="Gray"/>
+                        </StackPanel>
+                        <TextBox Grid.Column="1" x:Name="TipDiameterTextBox" 
+                                 Height="30" VerticalContentAlignment="Center"
+                                 Margin="10,0,10,0"/>
+                        <TextBlock Grid.Column="2" Text="mm" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Root Diameter (dᵢ) -->
+                <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="15" 
+                        Background="White" CornerRadius="5" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Root Diameter (dᵢ)" FontWeight="SemiBold"/>
+                            <TextBlock Text="Bottom diameter" FontSize="10" Foreground="Gray"/>
+                        </StackPanel>
+                        <TextBox Grid.Column="1" x:Name="RootDiameterTextBox" 
+                                 Height="30" VerticalContentAlignment="Center"
+                                 Margin="10,0,10,0"/>
+                        <TextBlock Grid.Column="2" Text="mm" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Number of Teeth (Z) -->
+                <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="15" 
+                        Background="White" CornerRadius="5" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Number of Teeth (Z)" FontWeight="SemiBold"/>
+                            <TextBlock Text="Count the teeth" FontSize="10" Foreground="Gray"/>
+                        </StackPanel>
+                        <TextBox Grid.Column="1" x:Name="NumberOfTeethTextBox" 
+                                 Height="30" VerticalContentAlignment="Center"
+                                 Margin="10,0,10,0" TextChanged="InputChanged"/>
+                        <TextBlock Grid.Column="2" Text="teeth" VerticalAlignment="Center" FontSize="10"/>
+                    </Grid>
+                </Border>
+
+                <!-- Pressure Angle (α) - Optional -->
+                <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="15" 
+                        Background="White" CornerRadius="5" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Pressure Angle (α)" FontWeight="SemiBold"/>
+                            <TextBlock Text="Usually 20°" FontSize="10" Foreground="Gray"/>
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" x:Name="PressureAngleCombo" 
+                                  Height="30" Margin="10,0,10,0" SelectedIndex="1">
+                            <ComboBoxItem Content="14.5"/>
+                            <ComboBoxItem Content="20"/>
+                            <ComboBoxItem Content="25"/>
+                        </ComboBox>
+                        <TextBlock Grid.Column="2" Text="degrees" VerticalAlignment="Center" FontSize="10"/>
+                    </Grid>
+                </Border>
+
+                <!-- Calculated Results -->
+                <Border BorderBrush="#2196F3" BorderThickness="2" Padding="15" 
+                        Background="#E3F2FD" CornerRadius="5" Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock Text="📊 Calculated Parameters" FontWeight="Bold" 
+                                   Margin="0,0,0,10" Foreground="#1976D2" FontSize="14"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Module (m):" Margin="0,0,10,5" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CalculatedModuleText" 
+                                       Text="--" Margin="0,0,0,5"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Pitch Diameter (d):" Margin="0,0,10,5"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CalculatedPitchDiameterText" 
+                                       Text="--" Margin="0,0,0,5"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Base Diameter (dᵦ):" Margin="0,0,10,5"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="CalculatedBaseDiameterText" 
+                                       Text="--" Margin="0,0,0,5"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Addendum (hₐ):" Margin="0,0,10,5"/>
+                            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CalculatedAddendumText" 
+                                       Text="--" Margin="0,0,0,5"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Dedendum (hᵢ):" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="CalculatedDedendumText" 
+                                       Text="--"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Bottom Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" 
+                    Margin="0,20,0,0">
+            <Button Content="Calculate and Generate" Width="160" Height="35" 
+                    Click="Calculate_Click" Margin="0,0,10,0"
+                    Background="#2196F3" Foreground="White" FontWeight="SemiBold"/>
+            <Button Content="Cancel" Width="100" Height="35" 
+                    Click="Cancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

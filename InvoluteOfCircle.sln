@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoluteOfCircle", "InvoluteOfCircle.csproj", "{D5E4B1E0-ECE3-43C5-AACF-CC49123F74DE}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "InvoluteOfCircleSetup", "..\InvoluteOfCircleSetup\InvoluteOfCircleSetup.vdproj", "{0FF94C28-165F-874C-5D5A-DBA3DB766B6C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D5E4B1E0-ECE3-43C5-AACF-CC49123F74DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5E4B1E0-ECE3-43C5-AACF-CC49123F74DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5E4B1E0-ECE3-43C5-AACF-CC49123F74DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5E4B1E0-ECE3-43C5-AACF-CC49123F74DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0FF94C28-165F-874C-5D5A-DBA3DB766B6C}.Debug|Any CPU.ActiveCfg = Debug
+		{0FF94C28-165F-874C-5D5A-DBA3DB766B6C}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3CB9FDFD-8AA4-4FC6-AAE5-2B2F1E160D69}
+	EndGlobalSection
+EndGlobal

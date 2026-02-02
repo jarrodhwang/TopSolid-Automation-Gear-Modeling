@@ -1,0 +1,117 @@
+<Window x:Class="InvoluteOfCircle.TemplateBrowserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Select Gear Template" Height="600" Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Select Gear Template Document" 
+                       FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Text="Choose a part file from your TopSolid library to use as template" 
+                       FontSize="11" Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- Search and Filter -->
+        <GroupBox Grid.Row="1" Header="Search" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Search:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox Grid.Column="1" x:Name="SearchTextBox" Height="30" 
+                         VerticalContentAlignment="Center" 
+                         TextChanged="SearchTextBox_TextChanged"/>
+                <CheckBox Grid.Column="2" x:Name="LibraryOnlyCheckBox" 
+                          Content="Library Projects Only" 
+                          IsChecked="True" VerticalAlignment="Center" 
+                          Margin="10,0,10,0"
+                          Checked="LibraryOnlyCheckBox_Changed"
+                          Unchecked="LibraryOnlyCheckBox_Changed"/>
+                <Button Grid.Column="3" Content="Refresh" Width="80" Height="30"
+                        Click="RefreshButton_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Projects and Documents -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Projects List -->
+            <GroupBox Grid.Column="0" Header="Projects" Padding="5" Margin="0,0,5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <ListBox Grid.Row="0" x:Name="ProjectsListBox" 
+                             SelectionChanged="ProjectsListBox_SelectionChanged"/>
+                    
+                    <TextBlock Grid.Row="1" x:Name="ProjectCountText" 
+                               Text="0 projects" 
+                               FontSize="10" Foreground="Gray" 
+                               Margin="5,5,0,0"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Documents List -->
+            <GroupBox Grid.Column="1" Header="Documents (Part Files)" Padding="5" Margin="5,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <ListBox Grid.Row="0" x:Name="DocumentsListBox" 
+                             SelectionChanged="DocumentsListBox_SelectionChanged"
+                             MouseDoubleClick="DocumentsListBox_DoubleClick"/>
+                    
+                    <TextBlock Grid.Row="1" x:Name="DocumentCountText" 
+                               Text="0 documents" 
+                               FontSize="10" Foreground="Gray" 
+                               Margin="5,5,0,5"/>
+                    
+                    <Border Grid.Row="2" BorderBrush="#2196F3" BorderThickness="1" 
+                            Padding="10" Background="#E3F2FD" CornerRadius="3"
+                            Visibility="Collapsed" x:Name="SelectedDocumentPanel">
+                        <StackPanel>
+                            <TextBlock Text="Selected:" FontWeight="Bold" 
+                                       Foreground="#1976D2" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="SelectedDocumentText" 
+                                       TextWrapping="Wrap" 
+                                       Foreground="#1976D2"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <!-- Bottom Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" 
+                    Margin="0,20,0,0">
+            <Button x:Name="SelectButton" Content="Select Template" Width="140" Height="35" 
+                    Click="SelectButton_Click" Margin="0,0,10,0"
+                    Background="#4CAF50" Foreground="White" FontWeight="SemiBold"
+                    IsEnabled="False"/>
+            <Button Content="Cancel" Width="100" Height="35" 
+                    Click="Cancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

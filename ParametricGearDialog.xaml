@@ -1,0 +1,139 @@
+<Window x:Class="InvoluteOfCircle.ParametricGearDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create Parametric Gear (Template-Based)" Height="725" Width="650"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Template-Based Parametric Gear" 
+                       FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Text="Create fully parametric gear using TopSolid parameters (m, z, α, x)" 
+                       FontSize="11" Foreground="Gray"/>
+            <TextBlock Text="The gear will update automatically when you change parameters in TopSolid" 
+                       FontSize="10" Foreground="#2196F3" FontStyle="Italic" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Template Selection -->
+                <GroupBox Header="Template Source" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <RadioButton x:Name="UseTemplateRadio" Content="Import from Library Template" 
+                                     IsChecked="True" Margin="0,0,0,10"
+                                     Checked="TemplateOption_Changed"/>
+                        <Grid Margin="20,0,0,10" x:Name="TemplatePanel" IsEnabled="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Template:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBox Grid.Column="1" x:Name="TemplatePathTextBox" 
+                                     Text="GearTemplate" Height="30" VerticalContentAlignment="Center"/>
+                            <Button Grid.Column="2" Content="Browse..." Width="80" Height="30" 
+                                    Margin="10,0,0,0" Click="BrowseTemplate_Click"/>
+                        </Grid>
+
+                        <RadioButton x:Name="UseOperationRadio" Content="Copy Existing Operation (if available)" 
+                                     Margin="0,10,0,0"
+                                     Checked="TemplateOption_Changed"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Gear Parameters -->
+                <GroupBox Header="Gear Parameters" Padding="15">
+                    <StackPanel>
+                        <!-- Module (m) -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Module (m)" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox Grid.Column="1" x:Name="ModuleTextBox" Text="2.0" 
+                                     Height="30" VerticalContentAlignment="Center" Margin="10,0,10,0"
+                                     TextChanged="Parameter_Changed"/>
+                            <TextBlock Grid.Column="2" Text="mm" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Number of Teeth (z) -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Number of Teeth (z)" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox Grid.Column="1" x:Name="TeethTextBox" Text="20" 
+                                     Height="30" VerticalContentAlignment="Center" Margin="10,0,10,0"
+                                     TextChanged="Parameter_Changed"/>
+                            <TextBlock Grid.Column="2" Text="teeth" VerticalAlignment="Center" FontSize="10"/>
+                        </Grid>
+
+                        <!-- Pressure Angle (α) -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Pressure Angle (α)" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <ComboBox Grid.Column="1" x:Name="PressureAngleCombo" 
+                                      Height="30" Margin="10,0,10,0" SelectedIndex="1"
+                                      SelectionChanged="Parameter_ComboChanged">
+                                <ComboBoxItem Content="14.5"/>
+                                <ComboBoxItem Content="20"/>
+                                <ComboBoxItem Content="25"/>
+                            </ComboBox>
+                            <TextBlock Grid.Column="2" Text="degrees" VerticalAlignment="Center" FontSize="10"/>
+                        </Grid>
+
+                        <!-- Profile Shift (x) -->
+                        <Grid Margin="0,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Profile Shift (x)" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox Grid.Column="1" x:Name="ProfileShiftTextBox" Text="0" 
+                                     Height="30" VerticalContentAlignment="Center" Margin="10,0,10,0"
+                                     TextChanged="Parameter_Changed"/>
+                            <TextBlock Grid.Column="2" Text="(±0.5)" VerticalAlignment="Center" FontSize="10"/>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Preview/Information -->
+                <Border BorderBrush="#2196F3" BorderThickness="2" Padding="15" 
+                        Background="#E3F2FD" CornerRadius="5" Margin="0,15,0,0">
+                    <StackPanel>
+                        <TextBlock Text="📊 Preview" FontWeight="Bold" Margin="0,0,0,10" Foreground="#1976D2"/>
+                        <TextBlock x:Name="PreviewInfoText" TextWrapping="Wrap" Foreground="#1976D2"
+                                   Text="Select a template to see parameters..."/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Bottom Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" 
+                    Margin="0,20,0,0">
+            <Button Content="Create Parametric Gear" Width="180" Height="35" 
+                    Click="CreateGear_Click" Margin="0,0,10,0"
+                    Background="#4CAF50" Foreground="White" FontWeight="SemiBold"/>
+            <Button Content="Cancel" Width="100" Height="35" 
+                    Click="Cancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

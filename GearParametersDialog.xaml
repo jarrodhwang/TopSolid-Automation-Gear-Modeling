@@ -1,0 +1,180 @@
+<Window x:Class="InvoluteOfCircle.GearParametersDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gear Parameters" Height="790" Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Panel - Parameters -->
+        <GroupBox Grid.Column="0" Header="Gear Parameters" Padding="15" Margin="0,0,10,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Module -->
+                    <TextBlock Text="Module (m)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <Slider x:Name="ModuleSlider" Minimum="0.5" Maximum="10" Value="2" 
+                                TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                ValueChanged="Parameter_Changed"/>
+                        <TextBox Grid.Column="1" x:Name="ModuleTextBox" Text="2" 
+                                 Margin="10,0,0,0" TextAlignment="Center"
+                                 TextChanged="ModuleTextBox_TextChanged"/>
+                    </Grid>
+                    <TextBlock Text="Range: 0.5 - 10 mm" FontSize="10" Foreground="Gray" Margin="0,-10,0,15"/>
+
+                    <!-- Number of Teeth -->
+                    <TextBlock Text="Number of Teeth (Z)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <Slider x:Name="TeethSlider" Minimum="8" Maximum="100" Value="20" 
+                                TickFrequency="1" IsSnapToTickEnabled="True"
+                                ValueChanged="Parameter_Changed"/>
+                        <TextBox Grid.Column="1" x:Name="TeethTextBox" Text="20" 
+                                 Margin="10,0,0,0" TextAlignment="Center"
+                                 TextChanged="TeethTextBox_TextChanged"/>
+                    </Grid>
+                    <TextBlock Text="Range: 8 - 100 teeth (Minimum 8 to avoid undercut)" 
+                               FontSize="10" Foreground="Gray" Margin="0,-10,0,15"/>
+
+                    <!-- Pressure Angle -->
+                    <TextBlock Text="Pressure Angle (α)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="PressureAngleCombo" SelectedIndex="1"
+                                  SelectionChanged="Parameter_Changed">
+                            <ComboBoxItem Content="14.5°"/>
+                            <ComboBoxItem Content="20°"/>
+                            <ComboBoxItem Content="25°"/>
+                        </ComboBox>
+                        <TextBox Grid.Column="1" x:Name="PressureAngleTextBox" Text="20" 
+                                 Margin="10,0,0,0" TextAlignment="Center"
+                                 TextChanged="PressureAngleTextBox_TextChanged"/>
+                    </Grid>
+                    <TextBlock Text="Standard: 20° (most common), 14.5° (older), 25° (high load)" 
+                               FontSize="10" Foreground="Gray" Margin="0,-10,0,15"/>
+
+                    <!-- Profile Shift -->
+                    <CheckBox x:Name="ProfileShiftCheckBox" Content="Enable Profile Shift" 
+                              Margin="0,0,0,10" Checked="ProfileShiftCheckBox_Changed" 
+                              Unchecked="ProfileShiftCheckBox_Changed"/>
+                    <Grid Margin="0,0,0,15" x:Name="ProfileShiftPanel" IsEnabled="False">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <Slider x:Name="ProfileShiftSlider" Minimum="-0.5" Maximum="0.5" Value="0" 
+                                TickFrequency="0.1" IsSnapToTickEnabled="True"
+                                ValueChanged="Parameter_Changed"/>
+                        <TextBox Grid.Column="1" x:Name="ProfileShiftTextBox" Text="0" 
+                                 Margin="10,0,0,0" TextAlignment="Center"
+                                 TextChanged="ProfileShiftTextBox_TextChanged"/>
+                    </Grid>
+                    <TextBlock Text="Range: -0.5 to +0.5 (0 = standard gear)" 
+                               FontSize="10" Foreground="Gray" Margin="0,-10,0,15"/>
+
+                    <!-- Calculated Dimensions -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="10" 
+                            Background="White" CornerRadius="5" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Calculated Dimensions" FontWeight="Bold" 
+                                       Margin="0,0,0,10" Foreground="#2196F3"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Pitch Diameter:" Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="PitchDiameterText" 
+                                           Text="40.00 mm" FontWeight="SemiBold" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Base Diameter:" Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="BaseDiameterText" 
+                                           Text="37.59 mm" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Outer Diameter:" Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="OuterDiameterText" 
+                                           Text="44.00 mm" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Root Diameter:" Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="RootDiameterText" 
+                                           Text="35.00 mm" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Addendum:" Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="AddendumText" 
+                                           Text="2.00 mm" Margin="0,0,0,5"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="0" Text="Dedendum:" Margin="0,0,10,0"/>
+                                <TextBlock Grid.Row="5" Grid.Column="1" x:Name="DedendumText" 
+                                           Text="2.50 mm"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </GroupBox>
+
+        <!-- Right Panel - Preview -->
+        <GroupBox Grid.Column="1" Header="Preview" Padding="10" Margin="0,0,0,40">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="144*"/>
+                    <RowDefinition Height="23*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Preview Canvas -->
+                <Border Grid.Row="0" BorderBrush="#DDDDDD" BorderThickness="1" 
+                        Background="White" CornerRadius="5" Margin="0,0,0,23" Grid.RowSpan="3">
+                    <Canvas x:Name="PreviewCanvas" ClipToBounds="True">
+                        <!-- Preview will be drawn here -->
+                    </Canvas>
+                </Border>
+
+                <!-- Preview Info -->
+                <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                    <TextBlock x:Name="PreviewInfoText" 
+                               Text="Gear profile preview" 
+                               FontSize="10" Foreground="Gray" 
+                               TextAlignment="Center" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Bottom Buttons (spanning both columns) -->
+        <StackPanel Grid.Column="0" Grid.ColumnSpan="2" 
+                    Orientation="Horizontal" HorizontalAlignment="Right" 
+                    VerticalAlignment="Bottom" Margin="0,20,0,0">
+            <Button Content="Generate Complete Gear" Width="160" Height="35" 
+                    Click="GenerateCompleteGear_Click" Margin="0,0,10,0"
+                    Background="#4CAF50" Foreground="White" FontWeight="SemiBold"/>
+            <Button Content="Generate Single Tooth" Width="160" Height="35" 
+                    Click="GenerateSingleTooth_Click" Margin="0,0,10,0"/>
+            <Button Content="Cancel" Width="100" Height="35" 
+                    Click="Cancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

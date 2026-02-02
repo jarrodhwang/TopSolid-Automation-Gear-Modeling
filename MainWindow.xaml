@@ -1,0 +1,152 @@
+﻿<Window x:Class="InvoluteOfCircle.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InvoluteOfCircle"
+        mc:Ignorable="d"
+        Title="TopSolid Involute of Circle" Height="894" Width="850"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Connection Status Section -->
+        <GroupBox Header="TopSolid Connection" Grid.Row="0" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <Ellipse x:Name="ConnectionIndicator" Width="12" Height="12" Fill="Gray" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="ConnectionStatusText" Text="Not Connected" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Button Grid.Row="0" Grid.Column="1" x:Name="ConnectButton" Content="Connect" 
+                        Width="100" Height="30" Click="ConnectButton_Click" Margin="0,0,5,0"/>
+
+                <Button Grid.Row="0" Grid.Column="2" x:Name="DisconnectButton" Content="Disconnect" 
+                        Width="100" Height="30" Click="DisconnectButton_Click" IsEnabled="False"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" x:Name="VersionInfoText" 
+                           Text="" Foreground="DarkGray" FontSize="11" Margin="0,5,0,0"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Document Management Section -->
+        <GroupBox Header="Document Management" Grid.Row="1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Projects List -->
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock Text="Projects:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ListBox x:Name="ProjectsListBox" Height="100" 
+                             SelectionChanged="ProjectsListBox_SelectionChanged"/>
+                    <Button x:Name="RefreshProjectsButton" Content="Refresh Projects" 
+                            Height="25" Margin="0,5,0,0" Click="RefreshProjectsButton_Click" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Documents List -->
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,10,0">
+                    <TextBlock Text="Documents:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ListBox x:Name="DocumentsListBox" Height="100" 
+                             SelectionChanged="DocumentsListBox_SelectionChanged"/>
+                </StackPanel>
+
+                <!-- Document Actions -->
+                <StackPanel Grid.Row="0" Grid.Column="2" VerticalAlignment="Center">
+                    <Button x:Name="CreateDocumentButton" Content="Create New" 
+                            Width="100" Height="30" Margin="0,0,0,5" 
+                            Click="CreateDocumentButton_Click" IsEnabled="False"/>
+                    <Button x:Name="OpenDocumentButton" Content="Open" 
+                            Width="100" Height="30" Margin="0,0,0,5" 
+                            Click="OpenDocumentButton_Click" IsEnabled="False"/>
+                    <Button x:Name="UseEditedButton" Content="Use Edited" 
+                            Width="100" Height="30" 
+                            Click="UseEditedButton_Click" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Current Document Info -->
+                <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0">
+                    <TextBlock Text="Current Document:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="CurrentDocumentText" Text="No document selected" 
+                               Foreground="DarkGray" FontSize="11"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Version Check Section -->
+        <GroupBox Header="Version Information" Grid.Row="2" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="TopSolidVersionText" Text="TopSolid Version: --" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="ApiVersionText" Text="API Version: --" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="BuildNumberText" Text="Build: --" Foreground="DarkGray" FontSize="11"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" x:Name="CheckVersionButton" Content="Check Version" 
+                        Width="130" Height="30" Click="CheckVersionButton_Click" VerticalAlignment="Center"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Action Buttons -->
+        <GroupBox Header="Operations" Grid.Row="3" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Parametric Gear Generation:" 
+                           FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                <Button Grid.Row="1" x:Name="CreateParametricGearButton" 
+                        Content="🦷 Create Parametric Gear (Template-Based)" 
+                        Height="50" Margin="0,0,0,10"
+                        Click="CreateParametricGearButton_Click" IsEnabled="False"
+                        FontWeight="SemiBold" FontSize="14"
+                        Background="#FF4CAF50" Foreground="White"/>
+
+                <TextBlock Grid.Row="2" x:Name="OperationHintText" 
+                           Text="(Select or create a document first)" 
+                           HorizontalAlignment="Center" Foreground="Gray" 
+                           FontSize="10" FontStyle="Italic"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Log Section -->
+        <GroupBox Header="Log" Grid.Row="4" Padding="5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBox x:Name="LogTextBox" IsReadOnly="True" TextWrapping="Wrap" 
+                         Background="#F5F5F5" BorderThickness="0" FontFamily="Consolas" FontSize="11"/>
+            </ScrollViewer>
+        </GroupBox>
+    </Grid>
+</Window>
